@@ -1,0 +1,44 @@
+name: Sync records from MOT
+
+# Every 6 hours, copy new daily badge records (and upgraded OpenTimestamps proofs) from the
+# MOT API into records/, and commit them. The commit history shows when each record was
+# first published here.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and check records
+        env:
+          MOT_API: ${{ vars.MOT_API || 'https://api.playmot.app' }}
+        run: python scripts/sync.py
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add records
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+            exit 0
+          fi
+          git commit -m "Records as of $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
