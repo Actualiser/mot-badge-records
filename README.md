@@ -69,7 +69,7 @@ A confirmed proof shows the Bitcoin block, and the record existed no later than 
 
 Only `.ots` files change after they're first published, when a pending proof is upgraded.
 
-When MOT's servers are offline (between playtests, for example), the sync does nothing.
+When MOT's servers are offline (between playtests, for example), the sync does nothing. GitHub pauses scheduled workflows after 60 days without activity, so after 45 quiet days the sync commits a small `.keepalive` file.
 
 MOT shows the state of both proofs on each badge page, where you can also ask MOT to check them again.
 
