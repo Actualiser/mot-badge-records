@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-02",
+  "hashing": "leaf = sha256(0x00 || payload_hash); node = sha256(0x01 || left || right); an odd node at the end of a level moves up unchanged",
+  "leaf_count": 1,
+  "merkle_root": "4debb13c8ed5462997cc1278af141b8647d7bda890accb02dee55396a15aa3c3",
+  "payload_hashes": [
+    "sha256:ef9e50a027c3383c2e6203d98fc2ebcbb958a67bbb205b142a4fd32371147e3b"
+  ]
+}
